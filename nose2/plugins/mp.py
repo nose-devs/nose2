@@ -109,6 +109,8 @@ class MultiProcess(events.Plugin):
         for testid in flat:
             if testid.startswith(failed_import_id):
                 self.cases[testid].run(result_)
+                if result_.shouldStop:
+                    return
 
         # XXX Process-Handling: The length of the filtered list needs to be
         # known for _startProcs, until this can be cleaned up.  This
@@ -152,6 +154,11 @@ class MultiProcess(events.Plugin):
                     log.debug("Received %s(%s)", hook, event)
                     self._localize(event)
                     getattr(self.session.hooks, hook)(event)
+
+                if getattr(result, "shouldStop", False) or getattr(
+                    self.session.testResult, "shouldStop", False
+                ):
+                    flat.clear()
 
                 # Send the next test_id
                 # NOTE: send throws errors on broken pipes and bad serialization

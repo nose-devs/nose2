@@ -336,6 +336,23 @@ class MPPluginTestRuns(FunctionalTestCase):
         self.assertTestRunOutputMatches(proc, stderr=expected_results)
         self.assertEqual(proc.poll(), 1)
 
+    @skip_if_running_in_daemon
+    def test_failfast_stops_on_first_failure(self):
+        proc = self.runIn(
+            "scenario/tests_in_package",
+            "-v",
+            "--plugin=nose2.plugins.mp",
+            "-N=1",
+            "--fail-fast",
+        )
+        self.assertTestRunOutputMatches(
+            proc, stderr=r"Ran (?:[1-9]|1[0-9]|2[0-4]) tests? in"
+        )
+        self.assertTestRunOutputMatches(
+            proc, stderr=r"FAILED \((?:failures|errors)=1\)"
+        )
+        self.assertEqual(proc.poll(), 1)
+
 
 class MPTestClassSupport(FunctionalTestCase):
     @skip_if_running_in_daemon

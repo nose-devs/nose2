@@ -67,6 +67,21 @@ nose is being executed on Windows.  In which case, an address on
 the loop back interface and a random port are used.  Whenever used,
 processes employ a random shared key for authentication.
 
+You can configure ``test-run-timeout`` (in seconds, default ``60.0``)
+in the ``[multiprocess]`` section of a config file::
+
+  [multiprocess]
+  test-run-timeout = 60.0
+
+This setting controls the ``select`` timeout used by the main process
+while waiting for worker subprocesses to send results back. Reaching
+``test-run-timeout`` does not fail or terminate long-running tests; the
+main process loops and continues waiting for workers to report. When
+socket connections are used (on Windows or when ``bind_address`` is
+configured), ``test-run-timeout`` also sets the timeout for accepting
+the initial socket connection from each worker before raising
+``RuntimeError``.
+
 Guidelines for Test Authors
 ---------------------------
 

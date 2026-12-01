@@ -269,7 +269,7 @@ def exc_info_to_string(err, test):
 def format_traceback(test, err):
     """Converts a :func:`sys.exc_info` -style tuple of values into a string."""
     exctype, value, tb = err
-    if not hasattr(tb, "tb_next"):
+    if tb is not None and not hasattr(tb, "tb_next"):
         msgLines = tb
     else:
         # Skip test runner traceback levels

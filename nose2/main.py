@@ -150,7 +150,7 @@ class PluggableTestProgram(unittest.TestProgram):
             default=["unittest.cfg", "nose2.cfg"],
             help=(
                 "Config files to load, if they exist. ('unittest.cfg' "
-                "and 'nose2.cfg' in start directory default)"
+                "and 'nose2.cfg' in top-level directory default)"
             ),
         )
         self.argparse.add_argument(

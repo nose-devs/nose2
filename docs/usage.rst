@@ -153,7 +153,7 @@ to get help for nose2 itself and all loaded plugins.
                           Top level directory of project (defaults to start dir)
     --config [CONFIG], -c [CONFIG]
                           Config files to load, if they exist. ('unittest.cfg'
-                          and 'nose2.cfg' in start directory default)
+                          and 'nose2.cfg' in top-level directory default)
     --no-user-config      Do not load user config files
     --no-plugins          Do not load any plugins. Warning: nose2 does not do
                           anything if no plugins are loaded

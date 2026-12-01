@@ -24,3 +24,14 @@ class TestPluggableTestProgram(FunctionalTestCase):
         proc = self.runModuleAsMain("scenario/one_test/tests.py")
         self.assertTestRunOutputMatches(proc, stderr="Ran 1 test")
         self.assertEqual(proc.poll(), 0)
+
+    def test_help_config_mentions_top_level_directory(self):
+        proc = self.runIn("scenario/no_tests", "--help")
+        self.assertTestRunOutputMatches(
+            proc,
+            stdout=(
+                r"'unittest\.cfg'\s+and\s+'nose2\.cfg'\s+in\s+"
+                r"top-level\s+directory\s+default"
+            ),
+        )
+        self.assertEqual(proc.poll(), 0)

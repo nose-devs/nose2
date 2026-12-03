@@ -21,6 +21,13 @@ class FailFast(events.Plugin):
         "Stop the test run after the first error or failure",
     )
 
+    def registerInSubprocess(self, event):
+        event.pluginClasses.append(self.__class__)
+
+    def startSubprocess(self, event):
+        if hasattr(event.result, "failfast"):
+            event.result.failfast = True
+
     def resultCreated(self, event):
         """Mark new result"""
         if hasattr(event.result, "failfast"):

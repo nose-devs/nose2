@@ -5,7 +5,9 @@ Configuration Files
 -------------------
 
 nose2 can be configured via standard, ini-style config files.
-The default files are ``unittest.cfg`` and ``nose2.cfg`` in the start directory.
+The default files are ``unittest.cfg`` and ``nose2.cfg`` in the top-level
+directory (or current working directory if ``--top-level-directory`` is not
+specified).
 
 The ini format has sections marked off by brackets ("``[unittest]``") and
 ``key = value`` pairs within those sections.
@@ -21,9 +23,10 @@ may be used to determine which config files are loaded.
 .. cmdoption :: -c CONFIG, --config CONFIG
 
    Config files to load. Default behavior is to look for
-   ``unittest.cfg`` and ``nose2.cfg`` in the start directory, as well
-   as any user config files (unless :option:`--no-user-config` is
-   selected).
+   ``unittest.cfg`` and ``nose2.cfg`` in the top-level directory (or
+   current working directory if :option:`--top-level-directory` is not
+   specified), as well as any user config files (unless
+   :option:`--no-user-config` is selected).
 
 .. cmdoption :: --no-user-config
 

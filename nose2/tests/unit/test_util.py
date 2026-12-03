@@ -41,6 +41,22 @@ class UtilTests(TestCase):
             "nose2.tests.unit.test_util.UtilTests.test_ensure_importable",
         )
 
+    def test_format_traceback_none_tb(self):
+        err = (ValueError, ValueError("boom"), None)
+        formatted = util.format_traceback(None, err)
+        self.assertIn("ValueError: boom", formatted)
+
+    def test_format_traceback_failure_none_tb(self):
+        test = UtilTests("test_ensure_importable")
+        err = (AssertionError, AssertionError("fail"), None)
+        formatted = util.format_traceback(test, err)
+        self.assertIn("AssertionError: fail", formatted)
+
+    def test_format_traceback_preformatted_tb(self):
+        err = (ValueError, ValueError("boom"), "Traceback...\nValueError: boom\n")
+        formatted = util.format_traceback(None, err)
+        self.assertEqual(formatted, "Traceback...\nValueError: boom\n")
+
 
 class HasClassFixturesTests(TestCase):
     def test_unittest_testcase(self):

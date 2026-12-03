@@ -29,9 +29,17 @@ class CollectOnly(Plugin):
 
     def startTestRun(self, event):
         """Replace ``event.executeTests``"""
-        if self._mpmode:
+        if self._mpmode or self._mp_active():
             return
         event.executeTests = self.collectTests
+
+    def _mp_active(self):
+        if self.session is None:
+            return False
+        return any(
+            plugin.__class__.__module__ == "nose2.plugins.mp" and plugin.registered
+            for plugin in self.session.plugins
+        )
 
     def startSubprocess(self, event):
         event.executeTests = self.collectTests

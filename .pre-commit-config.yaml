@@ -14,7 +14,7 @@ repos:
     - id: check-dependabot
     - id: check-readthedocs
 - repo: https://github.com/psf/black-pre-commit-mirror
-  rev: 26.10.1
+  rev: 26.12.0
   hooks:
   - id: black
     language_version: python3
@@ -50,7 +50,7 @@ repos:
         - "assertIn"
       exclude: ^\.github/AI_POLICY\.md$
 - repo: https://github.com/tox-dev/pyproject-fmt
-  rev: v2.31.3
+  rev: v2.31.4
   hooks:
     - id: pyproject-fmt
       additional_dependencies: ["tox>=4.9"]
